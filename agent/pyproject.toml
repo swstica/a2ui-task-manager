@@ -1,0 +1,30 @@
+[project]
+name = "a2ui-task-manager"
+version = "0.1.0"
+description = "A beginner-friendly A2UI Task Manager demo - showcasing agent-driven UIs"
+readme = "README.md"
+requires-python = ">=3.10"
+
+# Core dependencies (mock + live mode)
+dependencies = [
+    "click>=8.1.0",
+    "python-dotenv>=1.0.0",
+    "starlette>=0.27.0",
+    "uvicorn>=0.23.0",
+
+    # Live mode dependencies (match imports in agent.py)
+    "google-adk>=1.0.0",
+    "google-genai>=1.0.0",
+    "litellm",
+    "jsonschema>=4.0.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
