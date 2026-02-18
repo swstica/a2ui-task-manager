@@ -78,7 +78,7 @@ def _detect_intent(query: str) -> tuple[str, dict]:
 
     # Intent: Add a task
     add_patterns = [
-        r"add\s+(?:a\s+)?task",
+        r"add\s+(?:a\s+)?(?:(?:high|medium|low)\s+priority\s+)?task",
         r"create\s+(?:a\s+)?(?:new\s+)?task",
         r"new\s+task",
         r"remind\s+me\s+to",
@@ -150,7 +150,7 @@ def _extract_task_title(query: str) -> str:
 
     # Remove common prefixes
     prefixes_to_remove = [
-        r"add\s+(?:a\s+)?task\s+(?:to\s+)?",
+        r"add\s+(?:a\s+)?(?:(?:high|medium|low)\s+priority\s+)?task\s+(?:to\s+)?",
         r"create\s+(?:a\s+)?(?:new\s+)?task\s+(?:to\s+)?",
         r"new\s+task\s+(?:to\s+)?",
         r"remind\s+me\s+to\s+",
